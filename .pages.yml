@@ -1,0 +1,216 @@
+# Pages CMS configuration — https://pagescms.org
+# Lets the site be edited from a phone or computer at https://app.pagescms.org without touching code.
+# Every save becomes a commit on the branch you are editing; GitHub Pages then updates the site.
+
+media:
+  - name: covers
+    label: Book covers
+    input: img/covers
+    output: /img/covers
+    categories: [image]
+    rename: safe
+    maxsize: 1MB
+  - name: pdfs
+    label: Book PDFs
+    input: books
+    output: /books
+    extensions: [pdf]
+    rename: safe
+    maxsize: 40MB
+
+content:
+  - name: books
+    label: Books
+    icon: Book02
+    type: file
+    path: content/books.json
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: show
+        label: Show on the website
+        type: boolean
+        default: true
+        description: Turn off to hide a book without deleting it.
+      - name: pen_name
+        label: Pen name
+        type: select
+        required: true
+        default: LangitMalam
+        options:
+          values: [LangitMalam, Sky하늘]
+      - name: language
+        label: Language
+        type: select
+        required: true
+        default: ms
+        options:
+          values:
+            - { value: ms, label: Bahasa Melayu }
+            - { value: en, label: English }
+      - name: status
+        label: Free or paid
+        type: select
+        required: true
+        default: paid
+        description: '**Free** shows "Read online" + "Download PDF" (fill in Full book PDF). **Paid** shows "Read free sample" + "Buy on Ko-fi" (fill in Sample PDF and Ko-fi link).'
+        options:
+          values:
+            - { value: free, label: Free (full book on the site) }
+            - { value: paid, label: Paid (free sample + Ko-fi) }
+      - name: badge
+        label: Small label
+        type: select
+        default: none
+        options:
+          values:
+            - { value: none, label: None }
+            - { value: New, label: New }
+            - { value: Updated, label: Updated }
+            - { value: Recommended, label: Recommended }
+      - name: genre
+        label: Genre and length
+        type: string
+        description: 'Example: Romance · Drama · Novelet · ~30 Min Baca'
+      - name: blurb
+        label: Short description
+        type: text
+        description: One or two sentences. Shown on the book card.
+      - name: quote
+        label: Hook quote
+        type: text
+        description: A short line from the book. Readers can copy it to share. Leave out the quote marks.
+      - name: cover
+        label: Cover image
+        type: image
+        options:
+          media: covers
+        description: JPG or PNG, under 1 MB. Portrait shape (about 5 wide × 7 tall) looks best.
+      - name: pdf
+        label: Full book PDF (free books only)
+        type: file
+        options:
+          media: pdfs
+        description: Leave empty for paid books, so the full book is never public.
+      - name: sample_pdf
+        label: Sample PDF (paid books)
+        type: file
+        options:
+          media: pdfs
+        description: The first chapter or two. Name it with -sample at the end, e.g. my-book-sample.pdf.
+      - name: kofi_link
+        label: Ko-fi link (paid books)
+        type: string
+        description: The book's own Ko-fi page if it has one, otherwise the shop link. Leave empty to use the shop link from Site settings.
+        pattern:
+          regex: '^(https://.*)?$'
+          message: Must start with https://
+      - name: price
+        label: Price
+        type: string
+        description: 'Shown on the Buy button, e.g. RM 9.90. Leave empty to hide. Keep it the same as on Ko-fi.'
+
+  - name: site
+    label: Site settings & text
+    icon: Settings02
+    type: file
+    path: content/site.json
+    operations: false
+    fields:
+      - name: site_title
+        label: Site title
+        type: string
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: intro
+        label: Intro text (under the title)
+        type: text
+      - name: announcements
+        label: Announcements
+        description: Thin banners under the menu. Turn "Show" off to hide one without deleting it.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.text}'
+        fields:
+          - name: show
+            label: Show
+            type: boolean
+            default: true
+          - name: text
+            label: Text
+            type: text
+          - name: link
+            label: Link (optional)
+            type: string
+            description: A full https:// link, or a book page like book.html?b=gema-dosa
+          - name: link_text
+            label: Link text (optional)
+            type: string
+      - name: library_intro
+        label: Library intro
+        type: text
+      - name: kofi_shop_url
+        label: Ko-fi shop link
+        type: string
+        pattern:
+          regex: '^https://.+'
+          message: Must start with https://
+      - name: echoes
+        label: Echoes (reader quotes)
+        description: Only use words readers left anonymously. Never add a real name.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.quote}'
+        fields:
+          - name: quote
+            label: Quote
+            type: text
+          - name: by
+            label: Signed as
+            type: string
+            default: Anonymous Reader
+          - name: language
+            label: Language
+            type: select
+            default: en
+            options:
+              values:
+                - { value: ms, label: Bahasa Melayu }
+                - { value: en, label: English }
+      - name: feedback_title
+        label: Feedback heading
+        type: string
+      - name: feedback_text
+        label: Feedback text
+        type: text
+      - name: feedback_form_url
+        label: Google Form link
+        type: string
+      - name: contact_email
+        label: Contact email (optional)
+        type: string
+        description: Only the project address. Leave empty to hide the email button and footer email.
+      - name: about
+        label: About text
+        type: text
+        description: Leave an empty line between paragraphs.
+      - name: footer_text
+        label: Footer text
+        type: string
+
+settings:
+  commit:
+    templates:
+      create: 'Add {path} (via Pages CMS)'
+      update: 'Update {path} (via Pages CMS)'
+      delete: 'Delete {path} (via Pages CMS)'
