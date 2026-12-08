@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1b252b">
+<meta name="theme-color" content="#070a14">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="book">
 <meta property="og:site_name" content="LANGITMALAM">
@@ -16,24 +16,26 @@
 <meta property="og:description" content="Stories that were never meant to be spoken. Read a free sample online.">
 <meta property="og:image" content="https://langitmalam.github.io/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/CormorantGaramond-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script src="js/site.js" defer></script>
 </head>
 <body data-page="book">
+<div class="sky" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i>
+  <span class="spark" style="left:12vw;top:22vh;animation-delay:-1s"></span><span class="spark" style="left:80vw;top:64vh;animation-delay:-4s"></span><span class="shoot shoot-a"></span><span class="shoot shoot-b"></span></div>
 <a class="skip" href="#detail">Skip to the book</a>
 <header class="topbar">
-  <a href="index.html#library"><span aria-hidden="true">←&nbsp;</span>Library</a>
+  <a href="index.html#library"><span aria-hidden="true">←&nbsp;</span>Books</a>
   <a class="brand" href="index.html" id="site-title">LANGITMALAM</a>
   <span style="width:70px" aria-hidden="true"></span>
 </header>
-<div id="notices" role="region" aria-label="Announcements"></div>
 <main>
   <article class="detail" id="detail">
-    <div class="skeleton" style="grid-column:1/-1"></div>
+    <div class="skeleton"></div>
     <noscript><p class="oops">This page needs JavaScript. <a href="index.html">Back to the library</a></p></noscript>
   </article>
   <section class="more" id="more" aria-labelledby="more-title" hidden>
-    <h2 id="more-title">More from the library</h2>
+    <h2 id="more-title">More from the night shelf</h2>
     <div class="shelf" id="shelf"></div>
   </section>
 </main>

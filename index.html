@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LANGITMALAM — Stories that were never meant to be spoken.</title>
-<meta name="description" content="A quiet reading library of novels, letters and stories in Bahasa Melayu and English. Read free online, or try a free sample before you buy.">
+<meta name="description" content="Three novels in Bahasa Melayu and English by LangitMalam and Sky하늘. Read a free sample online, then get the full book on Ko-fi.">
 <link rel="canonical" href="https://langitmalam.github.io/">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1b252b">
+<meta name="theme-color" content="#070a14">
 <meta name="color-scheme" content="dark">
 <!-- Link previews (WhatsApp, X, Facebook). These are read by apps that don't run JavaScript, so they live here. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LANGITMALAM">
 <meta property="og:title" content="LANGITMALAM — Stories that were never meant to be spoken">
-<meta property="og:description" content="Novels, letters and stories in Bahasa Melayu and English. Read free online, or try a free sample before you buy.">
+<meta property="og:description" content="Three novels in Bahasa Melayu and English. Read a free sample online, then get the full book on Ko-fi.">
 <meta property="og:url" content="https://langitmalam.github.io/">
 <meta property="og:image" content="https://langitmalam.github.io/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,21 +23,39 @@
 <meta property="og:image:alt" content="LANGITMALAM over a moonlit night sky">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://langitmalam.github.io/img/og-image.jpg">
+<link rel="preload" href="fonts/CormorantGaramond-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script src="js/site.js" defer></script>
 </head>
 <body data-page="home">
-<a class="skip" href="#library">Skip to the library</a>
+<a class="skip" href="#library">Skip to the books</a>
+<div class="sky" aria-hidden="true">
+  <i class="s1"></i><i class="s2"></i><i class="s3"></i>
+  <span class="moon"></span>
+  <span class="spark" style="left:14vw;top:18vh;animation-delay:-1s"></span>
+  <span class="spark" style="left:72vw;top:38vh;animation-delay:-3.5s"></span>
+  <span class="spark" style="left:36vw;top:72vh;animation-delay:-5.5s"></span>
+  <span class="spark" style="left:88vw;top:80vh;animation-delay:-2.2s"></span>
+  <span class="shoot shoot-a"></span><span class="shoot shoot-b"></span>
+</div>
 
 <header class="hero" id="home">
+  <p class="eyebrow">LangitMalam · Sky하늘</p>
   <h1 id="site-title">LANGITMALAM</h1>
+  <div class="orn" aria-hidden="true">✦</div>
   <p class="tagline" id="tagline">Stories that were never meant to be spoken.</p>
-  <p class="sub" id="intro">Novels, letters and stories in Bahasa Melayu and English. Read online, no sign-up needed.</p>
-  <a class="btn btn-primary" href="#library">Browse the library</a>
+  <p class="sub" id="intro">Three novels in Bahasa Melayu and English. Read the opening chapters free, right here. If a story stays with you, the full book is waiting on Ko-fi.</p>
+  <div class="stack" id="featured" aria-label="Featured books">
+    <a class="ph" aria-hidden="true" tabindex="-1"></a><a class="ph" aria-hidden="true" tabindex="-1"></a><a class="ph" aria-hidden="true" tabindex="-1"></a>
+  </div>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#library">Read a free sample</a>
+    <a class="btn btn-gold" id="shop-link" href="https://ko-fi.com/langitmalamink/shop" target="_blank" rel="noopener noreferrer">Visit the Ko-fi shop<span class="vh"> (opens in a new tab)</span></a>
+  </div>
 </header>
 
 <nav class="site-nav" aria-label="Main">
-  <a href="#library">Library</a>
+  <a href="#library">Books</a>
   <a href="#echoes">Echoes</a>
   <a href="#feedback">Feedback</a>
   <a href="#about">About</a>
@@ -48,29 +66,28 @@
 <section id="library">
   <div class="wrap">
     <div class="section-head">
-      <span class="star" aria-hidden="true">✦</span>
-      <h2>The Library</h2>
-      <p id="library-intro">Some books are free to read in full. For the others, read a free sample first, then decide.</p>
+      <h2>The Books</h2>
+      <div class="orn" aria-hidden="true">✦</div>
+      <p id="library-intro">Every book has a free sample to read online, no sign-up needed. The full book is on Ko-fi.</p>
     </div>
-    <div class="filters" role="group" aria-label="Filter books">
+    <div class="filters" role="group" aria-label="Filter by language">
       <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
       <button type="button" class="chip" data-filter="ms" aria-pressed="false">Bahasa Melayu</button>
       <button type="button" class="chip" data-filter="en" aria-pressed="false">English</button>
-      <button type="button" class="chip" data-filter="free" aria-pressed="false">Free</button>
     </div>
     <p class="count" id="count" role="status" aria-live="polite"></p>
-    <div class="books" id="books" aria-busy="false">
-      <div class="skeleton"></div><div class="skeleton"></div>
-      <noscript><p class="oops">The library needs JavaScript to show the books. Paid books are also on <a href="https://ko-fi.com/langitmalamink/shop">Ko-fi</a>.</p></noscript>
+    <div class="books" id="books">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      <noscript><p class="oops">The library needs JavaScript to show the books. They are also on <a href="https://ko-fi.com/langitmalamink/shop">Ko-fi</a>.</p></noscript>
     </div>
   </div>
 </section>
 
-<section id="echoes" class="alt">
+<section id="echoes">
   <div class="wrap">
     <div class="section-head">
-      <span class="star" aria-hidden="true">✦</span>
       <h2>Echoes</h2>
+      <div class="orn" aria-hidden="true">✦</div>
       <p>Quiet words left behind by those who passed through in the night.</p>
     </div>
     <div class="echoes" id="echoes-list"></div>
@@ -78,10 +95,10 @@
 </section>
 
 <section id="feedback">
-  <div class="wrap center">
-    <div class="section-head">
-      <span class="star" aria-hidden="true">✦</span>
+  <div class="wrap center panel-soft">
+    <div class="section-head" style="margin-bottom:18px">
       <h2 id="feedback-title">Leave something behind</h2>
+      <div class="orn" aria-hidden="true">✦</div>
     </div>
     <p id="feedback-text">You don't have to leave your name. You don't have to explain yourself. Just leave the words.</p>
     <div class="row" id="feedback-links">
@@ -90,11 +107,11 @@
   </div>
 </section>
 
-<section id="about" class="alt">
+<section id="about">
   <div class="wrap center">
-    <div class="section-head">
-      <span class="star" aria-hidden="true">✦</span>
+    <div class="section-head" style="margin-bottom:18px">
       <h2>About</h2>
+      <div class="orn" aria-hidden="true">✦</div>
     </div>
     <div id="about-text"><p>LANGITMALAM is a quiet space for stories, letters, and thoughts that sometimes remain unsaid.</p></div>
   </div>

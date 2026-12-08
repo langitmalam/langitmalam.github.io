@@ -5,12 +5,12 @@
   'use strict';
 
   var LABELS = {
-    en: { by: 'by', read: 'Read online', download: 'Download PDF', sample: 'Read free sample', buy: 'Buy on Ko-fi',
-          freeFlow: 'Complete book. Read it here for free.', step1: 'Read the free sample', step2: 'Buy the full book on Ko-fi',
-          copy: 'Copy excerpt', newTab: 'opens in a new tab', details: 'Details' },
-    ms: { by: 'oleh', read: 'Baca dalam talian', download: 'Muat turun PDF', sample: 'Baca sampel percuma', buy: 'Beli di Ko-fi',
-          freeFlow: 'Buku lengkap. Baca percuma di sini.', step1: 'Baca sampel percuma', step2: 'Beli buku penuh di Ko-fi',
-          copy: 'Salin petikan', newTab: 'dibuka dalam tab baru', details: 'Butiran' }
+    en: { by: 'by', sample: 'Read free sample', buy: 'Buy on Ko-fi', sampleTag: 'Free sample',
+          step1: 'Read the free sample', step2: 'Buy the full book on Ko-fi',
+          copy: 'Copy excerpt', newTab: 'opens in a new tab' },
+    ms: { by: 'oleh', sample: 'Baca sampel percuma', buy: 'Beli di Ko-fi', sampleTag: 'Sampel percuma',
+          step1: 'Baca sampel percuma', step2: 'Beli buku penuh di Ko-fi',
+          copy: 'Salin petikan', newTab: 'dibuka dalam tab baru' }
   };
   var LANG_NAME = { ms: 'Bahasa Melayu', en: 'English' };
   var LANG_TAG = { ms: 'BM', en: 'EN' };
@@ -46,7 +46,6 @@
   }
   function pdfParam(p) { return str(p).replace(/^\/+/, ''); }
   function langOf(b) { return b.language === 'ms' ? 'ms' : 'en'; }
-  function isFree(b) { return b.status === 'free'; }
   function paras(text) { return str(text).split(/\n\s*\n/).map(str).filter(Boolean); }
 
   function getJSON(path) {
@@ -74,12 +73,12 @@
   // ---------- pieces ----------
   function tags(b) {
     var l = langOf(b);
-    var t = el('div', { class: 'tags', lang: 'en' }, [
-      isFree(b) ? el('span', { class: 'tag tag-free', text: 'Free' }) : el('span', { class: 'tag tag-paid', text: 'Paid' }),
-      el('span', { class: 'tag tag-lang', title: LANG_NAME[l] }, [LANG_TAG[l], el('span', { class: 'vh', text: ' — ' + LANG_NAME[l] })])
+    var t = el('div', { class: 'tags', lang: l }, [
+      el('span', { class: 'tag tag-lang', title: LANG_NAME[l], lang: 'en' }, [LANG_TAG[l], el('span', { class: 'vh', text: ' — ' + LANG_NAME[l] })]),
+      safeUrl(b.sample_pdf) ? el('span', { class: 'tag', text: LABELS[l].sampleTag }) : null
     ]);
     var badge = str(b.badge);
-    if (badge && badge.toLowerCase() !== 'none') t.appendChild(el('span', { class: 'tag ' + (badge === 'Recommended' ? 'tag-rec' : 'tag-upd'), text: badge }));
+    if (badge && badge.toLowerCase() !== 'none') t.appendChild(el('span', { class: 'tag tag-badge', lang: 'en', text: badge }));
     return t;
   }
   function coverImg(b, eager) {
@@ -94,22 +93,18 @@
   function actions(b, withCopy) {
     var L = LABELS[langOf(b)];
     var box = el('div', { class: 'actions', lang: langOf(b) });
-    var pdf = safeUrl(b.pdf), sample = safeUrl(b.sample_pdf);
-    if (isFree(b)) {
-      box.appendChild(el('p', { class: 'flow', text: L.freeFlow }));
-      if (pdf) {
-        box.appendChild(el('a', { class: 'btn btn-primary', href: 'reader.html?file=' + encodeURIComponent(pdfParam(pdf)), text: L.read }));
-        box.appendChild(el('a', { class: 'btn btn-ghost', href: pdf, download: '', text: L.download }));
-      }
-    } else {
-      box.appendChild(el('p', { class: 'flow' }, [
+    var sample = safeUrl(b.sample_pdf);
+    {
+      if (sample) box.appendChild(el('p', { class: 'flow' }, [
         el('span', { class: 'step', text: '1' }), ' ' + L.step1 + ' ',
         el('span', { class: 'arrow', 'aria-hidden': 'true', text: '→' }), ' ',
         el('span', { class: 'step', text: '2' }), ' ' + L.step2
       ]));
       if (sample) box.appendChild(el('a', { class: 'btn btn-primary', href: 'reader.html?file=' + encodeURIComponent(pdfParam(sample)), text: L.sample }));
       if (b.kofi) box.appendChild(el('a', { class: 'btn btn-gold', href: b.kofi, target: '_blank', rel: 'noopener noreferrer' },
-        [L.buy + (str(b.price) ? ' · ' + str(b.price) : ''), el('span', { class: 'vh', text: ' (' + L.newTab + ')' })]));
+        [el('span', { class: 'btn-label', text: L.buy }),
+          str(b.price) ? el('span', { class: 'btn-price', text: str(b.price) }) : '',
+          el('span', { class: 'vh', text: ' (' + L.newTab + ')' })]));
     }
     if (withCopy && str(b.quote)) {
       var text = '“' + str(b.quote) + '” — ' + str(b.title) + ' ' + SITE_URL + '/' + bookHref(b);
@@ -121,7 +116,7 @@
   }
   function card(b, i) {
     var l = langOf(b), L = LABELS[l];
-    return el('article', { class: 'book', id: b.slug, 'data-lang': l, 'data-access': isFree(b) ? 'free' : 'paid', 'aria-labelledby': 't-' + b.slug }, [
+    return el('article', { class: 'book', id: b.slug, 'data-lang': l, 'aria-labelledby': 't-' + b.slug }, [
       el('div', { class: 'cover' }, [el('a', { href: bookHref(b), tabindex: '-1', 'aria-hidden': 'true' }, [coverImg(b, i === 0)])]),
       el('div', { class: 'info', lang: l }, [
         tags(b),
@@ -129,7 +124,8 @@
         el('p', { class: 'byline', text: L.by + ' ' + str(b.pen_name) }),
         str(b.genre) ? el('p', { class: 'genre', text: str(b.genre) }) : null,
         str(b.blurb) ? el('p', { class: 'blurb', text: str(b.blurb) }) : null,
-        !isFree(b) && str(b.price) ? el('p', { class: 'price', text: str(b.price) }) : null
+        str(b.quote) ? el('blockquote', { class: 'hook' }, [el('p', { text: '“' + str(b.quote) + '”' })]) : null,
+        str(b.price) ? el("p", { class: "price", text: str(b.price) }) : null
       ]),
       actions(b, true)
     ]);
@@ -197,8 +193,25 @@
 
     var grid = document.getElementById('books');
     grid.textContent = '';
-    // free books first, then paid; within each, the order from the file
-    var ordered = books.filter(isFree).concat(books.filter(function (b) { return !isFree(b); }));
+    // same order as in the content file (drag to reorder in Pages CMS)
+    var ordered = books.slice();
+
+    // hero: the first three books as a fanned stack
+    var feat = document.getElementById('featured');
+    if (feat) {
+      var top = ordered.slice(0, 3);
+      if (top.length) {
+        feat.textContent = '';
+        feat.removeAttribute('aria-label');
+        top.forEach(function (b, i) {
+          feat.appendChild(el('a', { href: bookHref(b), 'aria-label': str(b.title) + ' — ' + str(b.pen_name) }, [
+            el('img', { src: safeUrl(b.cover) || 'icons/icon-512.png', width: 360, height: 504, alt: '', fetchpriority: i === 1 ? 'high' : null, decoding: 'async' })
+          ]));
+        });
+      } else { feat.hidden = true; }
+    }
+    var shop = document.getElementById('shop-link');
+    if (shop && safeUrl(site.kofi_shop_url)) shop.href = safeUrl(site.kofi_shop_url);
     ordered.forEach(function (b, i) { grid.appendChild(card(b, i)); });
     if (!ordered.length) grid.appendChild(el('p', { class: 'oops', text: 'New books are on the way.' }));
 
@@ -209,7 +222,7 @@
     var KEY = 'langitmalam_filter';
     function apply(f) {
       var n = 0;
-      cards.forEach(function (c) { var s = f === 'all' || c.dataset.lang === f || c.dataset.access === f; c.hidden = !s; if (s) n++; });
+      cards.forEach(function (c) { var s = f === 'all' || c.dataset.lang === f; c.hidden = !s; if (s) n++; });
       chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.filter === f ? 'true' : 'false'); });
       count.textContent = n === 1 ? 'Showing 1 book' : 'Showing ' + n + ' books';
       try { localStorage.setItem(KEY, f); } catch (e) {}
@@ -218,7 +231,7 @@
     var saved = 'all';
     try { saved = localStorage.getItem(KEY) || 'all'; } catch (e) {}
     if (saved === 'malay') saved = 'ms'; if (saved === 'english') saved = 'en';
-    if (['all', 'ms', 'en', 'free'].indexOf(saved) < 0) saved = 'all';
+    if (['all', 'ms', 'en'].indexOf(saved) < 0) saved = 'all';
     apply(saved);
 
     // echoes
@@ -259,7 +272,7 @@
     main.textContent = '';
     if (!b) {
       document.title = 'Book not found | ' + (str(site.site_title) || 'LANGITMALAM');
-      main.appendChild(el('div', { class: 'oops', style: 'grid-column:1/-1' }, ['That book could not be found. ', el('a', { href: 'index.html#library', text: 'Back to the library' })]));
+      main.appendChild(el('div', { class: 'oops', style: 'grid-column:1/-1' }, ['That book could not be found. ', el('a', { href: 'index.html#library', text: 'Back to the books' })]));
       return;
     }
     var l = langOf(b), L = LABELS[l];
@@ -273,11 +286,11 @@
       str(b.genre) ? el('p', { class: 'genre', text: str(b.genre) }) : null,
       str(b.blurb) ? el('p', { class: 'blurb', text: str(b.blurb) }) : null,
       str(b.quote) ? el('blockquote', { class: 'hook' }, [el('p', { text: '“' + str(b.quote) + '”' })]) : null,
-      !isFree(b) && str(b.price) ? el('p', { class: 'price', text: (l === 'ms' ? 'Harga: ' : 'Price: ') + str(b.price) }) : null,
+      str(b.price) ? el('p', { class: 'price', text: (l === 'ms' ? 'Harga: ' : 'Price: ') + str(b.price) }) : null,
       actions(b, true),
-      !isFree(b) ? el('p', { class: 'why', text: l === 'ms'
+      el('p', { class: 'why', text: l === 'ms'
         ? 'Sampel dibuka terus di sini, tanpa daftar akaun. Buku penuh dijual di Ko-fi.'
-        : 'The sample opens right here, no account needed. The full book is sold on Ko-fi.' }) : null
+        : 'The sample opens right here, no account needed. The full book is sold on Ko-fi.' })
     ]));
     // phones: keep the main buttons in reach at the bottom of the screen
     var main_btns = main.querySelectorAll('.actions .btn');
@@ -295,10 +308,40 @@
     document.getElementById('more').hidden = !shelf.children.length;
   }
 
+  // ---------- Scroll reveal (once per element; off when reduced motion is on) ----------
+  function reveals(root) {
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('reveal-ready');
+    var items = [];
+    function want(sel, stagger) {
+      Array.prototype.forEach.call((root || document).querySelectorAll(sel), function (n, i) {
+        if (n.classList.contains('reveal') || n.classList.contains('in')) return;
+        n.classList.add('reveal');
+        if (stagger) n.style.setProperty('--d', (i % 3) * 0.12 + 's');
+        // already on screen at load: show right away (no fade on first paint)
+        if (n.getBoundingClientRect().top < window.innerHeight * 0.92) n.classList.add('in');
+        else items.push(n);
+      });
+    }
+    want('.book', true);
+    want('.section-head'); want('.filters'); want('.echo'); want('.panel-soft'); want('#about-text'); want('.shelf');
+    if (!items.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (n) { io.observe(n); });
+  }
+  // shine layer on the ✦ dividers (decorative only)
+  document.querySelectorAll('.orn').forEach(function (o) { if (!o.querySelector('.sheen')) o.appendChild(el('span', { class: 'sheen', 'aria-hidden': 'true' })); });
+
   // ---------- boot ----------
   var page = document.body.getAttribute('data-page');
   load().then(function (data) {
     if (page === 'home') home(data);
     else if (page === 'book') bookPage(data);
+    reveals();
   }).catch(function (err) { fail(document.getElementById(page === 'book' ? 'detail' : 'books'), err); });
 })();

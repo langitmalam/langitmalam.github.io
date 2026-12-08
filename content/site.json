@@ -1,33 +1,28 @@
 {
   "site_title": "LANGITMALAM",
   "tagline": "Stories that were never meant to be spoken.",
-  "intro": "Novels, letters and stories in Bahasa Melayu and English. Read online, no sign-up needed.",
+  "intro": "Three novels in Bahasa Melayu and English. Read the opening chapters free, right here. If a story stays with you, the full book is waiting on Ko-fi.",
   "announcements": [
     {
       "show": true,
-      "text": "Every paid book now has a free sample. Read the first chapter before you decide.",
-      "link": "",
-      "link_text": ""
+      "text": "New: the free sample of Seven Days Before I Forget You is now up.",
+      "link": "book.html?b=seven-days-before-i-forget-you",
+      "link_text": "Read it"
     }
   ],
-  "library_intro": "Some books are free to read in full. For the others, read a free sample first, then decide.",
+  "library_intro": "Every book has a free sample to read online, no sign-up needed. The full book is on Ko-fi.",
   "kofi_shop_url": "https://ko-fi.com/langitmalamink/shop",
   "echoes": [
     {
       "quote": "Reading this felt like finding a journal someone accidentally left behind on an empty commuter train at 1 AM.",
       "by": "Anonymous Reader",
       "language": "en"
-    },
-    {
-      "quote": "Suasana flat Jalan Reko tu terasa sangat dekat dan realistik. Gelap, sunyi, tapi terasa hidup.",
-      "by": "Pembaca Tanpa Nama",
-      "language": "ms"
     }
   ],
   "feedback_title": "Leave something behind",
   "feedback_text": "You don't have to leave your name. You don't have to explain yourself. Just leave the words.",
   "feedback_form_url": "https://forms.gle/FDDH3QZB6gftQHzT8",
   "contact_email": "langitmalam.library@gmail.com",
-  "about": "LANGITMALAM is a quiet space for stories, letters, and thoughts that sometimes remain unsaid.\n\nMalay stories are written as LangitMalam, English stories as Sky하늘.\n\nBuying a book on Ko-fi helps keep the writing going. The free books here stay free.",
+  "about": "LANGITMALAM is a quiet space for stories, letters, and thoughts that sometimes remain unsaid.\n\nMalay stories are written as LangitMalam, English stories as Sky하늘.\n\nEvery book has a free sample here. Buying the full book on Ko-fi helps keep the writing going.",
   "footer_text": "© 2026 LANGITMALAM · Sky하늘 · LangitMalam"
 }

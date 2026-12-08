@@ -6,7 +6,7 @@
 <title>Reader | LANGITMALAM</title>
 <meta name="description" content="Read LANGITMALAM stories online. Free to read, no sign-up.">
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#0e161b">
+<meta name="theme-color" content="#0b1226">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -26,11 +26,11 @@
 :root {
   --serif: Georgia, "Times New Roman", serif;
   --sans: Arial, Helvetica, sans-serif;
-  --gold: #e3bd7a;
+  --gold: #e2c58f;
   --focus: #ffd98a;
   --bar-h: 52px;
   /* Night (default) */
-  --bg: #0b0f12; --bar: #121a20; --line: #2b3b44; --text: #ece8df; --muted: #aeb6b8;
+  --bg: #05070d; --bar: #0b1226; --line: #24304f; --text: #ece8df; --muted: #aeb6b8;
   --page-filter: invert(.9) hue-rotate(180deg) brightness(.92);
   --shadow: 0 4px 18px rgba(0,0,0,.6);
 }
@@ -141,7 +141,7 @@ body[data-view="page"] #resume { bottom: calc(80px + env(safe-area-inset-bottom)
 <body data-theme="night" data-view="scroll">
 
 <header class="bar" id="bar">
-  <a class="back" id="back" href="index.html#library"><span aria-hidden="true">←&nbsp;</span><span id="back-label">Library</span></a>
+  <a class="back" id="back" href="index.html#library"><span aria-hidden="true">←&nbsp;</span><span id="back-label">Books</span></a>
   <div class="title" id="title">Loading…</div>
   <span class="where" id="where" aria-hidden="true"></span>
   <a class="buy-top" id="buy-top" href="https://ko-fi.com/langitmalamink/shop" target="_blank" rel="noopener noreferrer">Buy on Ko-fi<span class="vh"> (opens in a new tab)</span></a>
@@ -181,7 +181,7 @@ body[data-view="page"] #resume { bottom: calc(80px + env(safe-area-inset-bottom)
   <div id="pages"></div>
 
   <section class="end" id="end" aria-live="polite"></section>
-  <noscript><p style="text-align:center;padding:40px 20px">This reader needs JavaScript. You can <a href="gema-dosa.pdf" style="color:#e3bd7a">open a PDF directly</a> from the <a href="index.html" style="color:#e3bd7a">library</a>.</p></noscript>
+  <noscript><p style="text-align:center;padding:40px 20px">This reader needs JavaScript. Please go back to the <a href="index.html" style="color:#e2c58f">books</a>.</p></noscript>
 </main>
 
 <nav class="pager" aria-label="Page navigation">
@@ -207,9 +207,10 @@ body[data-view="page"] #resume { bottom: calc(80px + env(safe-area-inset-bottom)
   var body = document.body;
   var statusEl = $('status'), pagesEl = $('pages'), endEl = $('end');
 
-  // ---- Which book? Only PDF files on this site are accepted (e.g. gema-dosa.pdf or books/new-book.pdf).
+  // ---- Which book? Only PDF files on this site are accepted (e.g. letters-i-never-sent-sample.pdf or books/new-book-sample.pdf).
   var param = new URLSearchParams(location.search).get('file');
-  var file = (param === null ? 'gema-dosa.pdf' : param).replace(/^\/+/, '');
+  if (param === null) { location.replace('index.html#library'); return; }
+  var file = param.replace(/^\/+/, '');
   var valid = /^([a-z0-9_-]+\/)*[a-z0-9][a-z0-9._-]*\.pdf$/i.test(file) && file.indexOf('..') === -1;
   var fileUrl = file;   // relative to this page
   var isSample = /-sample\.pdf$/i.test(file);
@@ -255,7 +256,7 @@ body[data-view="page"] #resume { bottom: calc(80px + env(safe-area-inset-bottom)
     prefs.theme = t; body.setAttribute('data-theme', t);
     Array.prototype.forEach.call($('theme-seg').children, function (b) { b.setAttribute('aria-pressed', b.dataset.t === t ? 'true' : 'false'); });
     var meta = document.querySelector('meta[name="theme-color"]');
-    meta.setAttribute('content', { light: '#f3f0ea', sepia: '#2b2218', night: '#0e161b' }[t]);
+    meta.setAttribute('content', { light: '#f3f0ea', sepia: '#2b2218', night: '#0b1226' }[t]);
     savePrefs();
   }
   function pageWidth() {
@@ -405,12 +406,11 @@ body[data-view="page"] #resume { bottom: calc(80px + env(safe-area-inset-bottom)
     if (isSample) {
       endEl.innerHTML = '<h2>That’s the end of the free sample</h2><p>If it stayed with you, the full book is on Ko-fi.</p>' +
         '<div class="row"><a class="btn gold" href="' + KOFI + '" target="_blank" rel="noopener noreferrer">Buy on Ko-fi<span class="vh"> (opens in a new tab)</span></a>' +
-        '<a class="btn" href="index.html#library">Back to the library</a></div>';
+        '<a class="btn" href="index.html#library">Back to the books</a></div>';
     } else {
       endEl.innerHTML = '<h2>Thank you for reading</h2><p>You don’t have to leave your name. Just leave the words, if you like.</p>' +
         '<div class="row"><a class="btn gold" href="' + FORM + '" target="_blank" rel="noopener noreferrer">Leave a message<span class="vh"> (opens in a new tab)</span></a>' +
-        '<a class="btn" href="' + fileUrl + '" download>Download PDF</a>' +
-        '<a class="btn" href="index.html#library">Back to the library</a></div>';
+        '<a class="btn" href="index.html#library">Back to the books</a></div>';
     }
   }
 
@@ -418,7 +418,7 @@ body[data-view="page"] #resume { bottom: calc(80px + env(safe-area-inset-bottom)
     statusEl.innerHTML = '';
     var s = document.createElement('div');
     s.textContent = msg + ' ';
-    var a = document.createElement('a'); a.href = 'index.html#library'; a.textContent = 'Back to the library';
+    var a = document.createElement('a'); a.href = 'index.html#library'; a.textContent = 'Back to the books';
     s.appendChild(a);
     if (valid) { s.appendChild(document.createTextNode(' · ')); var b = document.createElement('a'); b.href = fileUrl; b.textContent = 'Open the PDF directly'; s.appendChild(b); }
     statusEl.appendChild(s);

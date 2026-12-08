@@ -36,7 +36,7 @@ content:
         label: Show on the website
         type: boolean
         default: true
-        description: Turn off to hide a book without deleting it.
+        description: Turn off to hide a book without deleting it. The first three books shown also appear in the big cover display at the top of the home page.
       - name: pen_name
         label: Pen name
         type: select
@@ -53,16 +53,6 @@ content:
           values:
             - { value: ms, label: Bahasa Melayu }
             - { value: en, label: English }
-      - name: status
-        label: Free or paid
-        type: select
-        required: true
-        default: paid
-        description: '**Free** shows "Read online" + "Download PDF" (fill in Full book PDF). **Paid** shows "Read free sample" + "Buy on Ko-fi" (fill in Sample PDF and Ko-fi link).'
-        options:
-          values:
-            - { value: free, label: Free (full book on the site) }
-            - { value: paid, label: Paid (free sample + Ko-fi) }
       - name: badge
         label: Small label
         type: select
@@ -91,20 +81,15 @@ content:
         options:
           media: covers
         description: JPG or PNG, under 1 MB. Portrait shape (about 5 wide × 7 tall) looks best.
-      - name: pdf
-        label: Full book PDF (free books only)
-        type: file
-        options:
-          media: pdfs
-        description: Leave empty for paid books, so the full book is never public.
       - name: sample_pdf
-        label: Sample PDF (paid books)
+        label: Free sample PDF
         type: file
+        required: true
         options:
           media: pdfs
-        description: The first chapter or two. Name it with -sample at the end, e.g. my-book-sample.pdf.
+        description: 'Only the first chapter or two, ending with a Ko-fi page. Name it with -sample at the end, e.g. my-book-sample.pdf. **Never upload the full book**: everything here is public.'
       - name: kofi_link
-        label: Ko-fi link (paid books)
+        label: Ko-fi link
         type: string
         description: The book's own Ko-fi page if it has one, otherwise the shop link. Leave empty to use the shop link from Site settings.
         pattern:
@@ -130,6 +115,7 @@ content:
         type: string
       - name: intro
         label: Intro text (under the title)
+        description: One or two sentences under the tagline.
         type: text
       - name: announcements
         label: Announcements
