@@ -102,7 +102,9 @@
       ]));
       if (sample) box.appendChild(el('a', { class: 'btn btn-primary', href: 'reader.html?file=' + encodeURIComponent(pdfParam(sample)), text: L.sample }));
       if (b.kofi) box.appendChild(el('a', { class: 'btn btn-gold', href: b.kofi, target: '_blank', rel: 'noopener noreferrer' },
-        [L.buy + (str(b.price) ? ' · ' + str(b.price) : ''), el('span', { class: 'vh', text: ' (' + L.newTab + ')' })]));
+        [el('span', { class: 'btn-label', text: L.buy }),
+          str(b.price) ? el('span', { class: 'btn-price', text: str(b.price) }) : '',
+          el('span', { class: 'vh', text: ' (' + L.newTab + ')' })]));
     }
     if (withCopy && str(b.quote)) {
       var text = '“' + str(b.quote) + '” — ' + str(b.title) + ' ' + SITE_URL + '/' + bookHref(b);
@@ -123,7 +125,7 @@
         str(b.genre) ? el('p', { class: 'genre', text: str(b.genre) }) : null,
         str(b.blurb) ? el('p', { class: 'blurb', text: str(b.blurb) }) : null,
         str(b.quote) ? el('blockquote', { class: 'hook' }, [el('p', { text: '“' + str(b.quote) + '”' })]) : null,
-        str(b.price) ? el('p', { class: 'price', text: str(b.price) }) : null
+        str(b.price) ? el("p", { class: "price", text: str(b.price) }) : null
       ]),
       actions(b, true)
     ]);
@@ -306,10 +308,40 @@
     document.getElementById('more').hidden = !shelf.children.length;
   }
 
+  // ---------- Scroll reveal (once per element; off when reduced motion is on) ----------
+  function reveals(root) {
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('reveal-ready');
+    var items = [];
+    function want(sel, stagger) {
+      Array.prototype.forEach.call((root || document).querySelectorAll(sel), function (n, i) {
+        if (n.classList.contains('reveal') || n.classList.contains('in')) return;
+        n.classList.add('reveal');
+        if (stagger) n.style.setProperty('--d', (i % 3) * 0.12 + 's');
+        // already on screen at load: show right away (no fade on first paint)
+        if (n.getBoundingClientRect().top < window.innerHeight * 0.92) n.classList.add('in');
+        else items.push(n);
+      });
+    }
+    want('.book', true);
+    want('.section-head'); want('.filters'); want('.echo'); want('.panel-soft'); want('#about-text'); want('.shelf');
+    if (!items.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (n) { io.observe(n); });
+  }
+  // shine layer on the ✦ dividers (decorative only)
+  document.querySelectorAll('.orn').forEach(function (o) { if (!o.querySelector('.sheen')) o.appendChild(el('span', { class: 'sheen', 'aria-hidden': 'true' })); });
+
   // ---------- boot ----------
   var page = document.body.getAttribute('data-page');
   load().then(function (data) {
     if (page === 'home') home(data);
     else if (page === 'book') bookPage(data);
+    reveals();
   }).catch(function (err) { fail(document.getElementById(page === 'book' ? 'detail' : 'books'), err); });
 })();
