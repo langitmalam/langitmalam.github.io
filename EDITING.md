@@ -29,17 +29,16 @@ Each save is kept in GitHub's history, so a mistake can always be undone.
 
 **Add a new book**
 1. Books → scroll to the bottom of the list → tap the **Add** button.
-2. Fill in Title, Pen name, Language, Free or paid, Genre, Short description and Hook quote.
+2. Fill in Title, Pen name, Language, Genre, Short description and Hook quote.
 3. **Cover image**: tap it and upload a JPG or PNG under 1 MB, portrait shape. (If your cover is bigger, shrink it first at https://squoosh.app, choose "MozJPEG", quality 80, width about 720.)
-4. Free book: upload the full PDF under **Full book PDF**.
-   Paid book: upload only the sample under **Sample PDF** (name ending in `-sample.pdf`) and paste the Ko-fi link. **Never upload the full PDF of a paid book**: anything in this repository is public.
+4. Upload only the **sample** under **Free sample PDF** (the first chapter or two, ending with a Ko-fi page; file name ending in `-sample.pdf`) and paste the book's Ko-fi link. **Never upload a full book PDF**: anything in this repository is public.
 5. Save.
 
 **Change a price or a Ko-fi link**: Books → open the book → edit **Price** or **Ko-fi link** → Save. Keep the price the same as on Ko-fi. Leave Price empty to hide it.
 
 **Hide a book for a while**: open it and switch off **Show on the website**.
 
-**Change the order of books**: drag the books in the list. Free books always show first, then paid ones, each in your order.
+**Change the order of books**: drag the books in the list. The site shows them in the same order, and the first three also appear in the big cover display at the top of the home page.
 
 **Edit the intro, about or footer text**: Site settings & text → edit → Save. In the About text, leave an empty line between paragraphs.
 
