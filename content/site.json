@@ -1,0 +1,33 @@
+{
+  "site_title": "LANGITMALAM",
+  "tagline": "Stories that were never meant to be spoken.",
+  "intro": "Novels, letters and stories in Bahasa Melayu and English. Read online, no sign-up needed.",
+  "announcements": [
+    {
+      "show": true,
+      "text": "Every paid book now has a free sample. Read the first chapter before you decide.",
+      "link": "",
+      "link_text": ""
+    }
+  ],
+  "library_intro": "Some books are free to read in full. For the others, read a free sample first, then decide.",
+  "kofi_shop_url": "https://ko-fi.com/langitmalamink/shop",
+  "echoes": [
+    {
+      "quote": "Reading this felt like finding a journal someone accidentally left behind on an empty commuter train at 1 AM.",
+      "by": "Anonymous Reader",
+      "language": "en"
+    },
+    {
+      "quote": "Suasana flat Jalan Reko tu terasa sangat dekat dan realistik. Gelap, sunyi, tapi terasa hidup.",
+      "by": "Pembaca Tanpa Nama",
+      "language": "ms"
+    }
+  ],
+  "feedback_title": "Leave something behind",
+  "feedback_text": "You don't have to leave your name. You don't have to explain yourself. Just leave the words.",
+  "feedback_form_url": "https://forms.gle/FDDH3QZB6gftQHzT8",
+  "contact_email": "langitmalam.library@gmail.com",
+  "about": "LANGITMALAM is a quiet space for stories, letters, and thoughts that sometimes remain unsaid.\n\nMalay stories are written as LangitMalam, English stories as Sky하늘.\n\nBuying a book on Ko-fi helps keep the writing going. The free books here stay free.",
+  "footer_text": "© 2026 LANGITMALAM · Sky하늘 · LangitMalam"
+}
