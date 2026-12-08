@@ -121,6 +121,9 @@ body[data-view="page"] .pager { display: flex; }
 .end { display: none; max-width: 520px; margin: 28px auto 0; padding: 26px 22px; width: calc(100% - 28px); text-align: center; background: var(--bar); border: 1px solid var(--line); border-radius: 10px; }
 .end.show { display: block; }
 .end h2 { font-weight: normal; font-size: 22px; margin: 0 0 8px; }
+/* "Coming soon on Ko-fi": a quiet note, not a link */
+.soon { cursor: default; border-style: dashed !important; border-color: rgba(226,197,143,.45) !important; color: rgba(226,197,143,.85) !important; background: transparent !important; gap: 7px; }
+.end .btn.soon { display: inline-flex; align-items: center; justify-content: center; }
 .end p { color: var(--muted); margin: 0 0 18px; font-size: 16px; }
 .end .row { display: grid; gap: 10px; }
 .btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 18px; border-radius: 4px; border: 1px solid var(--line); background: transparent; color: var(--text); text-decoration: none; font: 700 13px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
@@ -144,7 +147,7 @@ body[data-view="page"] #resume { bottom: calc(80px + env(safe-area-inset-bottom)
   <a class="back" id="back" href="index.html#library"><span aria-hidden="true">←&nbsp;</span><span id="back-label">Books</span></a>
   <div class="title" id="title">Loading…</div>
   <span class="where" id="where" aria-hidden="true"></span>
-  <a class="buy-top" id="buy-top" href="https://ko-fi.com/langitmalamink/shop" target="_blank" rel="noopener noreferrer">Buy on Ko-fi<span class="vh"> (opens in a new tab)</span></a>
+  <span class="buy-top soon" id="buy-top" role="note"><span aria-hidden="true">✦</span> Coming soon on Ko-fi</span>
   <button type="button" class="ibtn" id="settings-btn" aria-expanded="false" aria-controls="panel" aria-label="Reading settings">Aa</button>
 </header>
 <div class="progress" aria-hidden="true"><i id="bar-fill"></i></div>
@@ -173,7 +176,7 @@ body[data-view="page"] #resume { bottom: calc(80px + env(safe-area-inset-bottom)
       <button type="button" data-view="page" aria-pressed="false">Page by page</button>
     </div>
   </div>
-  <a class="buy" id="buy-panel" href="https://ko-fi.com/langitmalamink/shop" target="_blank" rel="noopener noreferrer" hidden>Buy the full book on Ko-fi</a>
+  <span class="buy soon" id="buy-panel" role="note" hidden><span aria-hidden="true">✦</span> Coming soon on Ko-fi</span>
 </div>
 
 <main id="stage">
@@ -199,9 +202,10 @@ body[data-view="page"] #resume { bottom: calc(80px + env(safe-area-inset-bottom)
 <script>
 (function () {
   'use strict';
-  var KOFI = 'https://ko-fi.com/langitmalamink/shop';
+  var KOFI = '';   // filled from the book's Ko-fi link or the shop link, only once the book is on sale
   var FORM = 'https://forms.gle/FDDH3QZB6gftQHzT8';
   var SITE_URL = 'https://langitmalam.github.io';
+  var SOON = true, LANG_MS = false;   // set from content/books.json when it loads
 
   var $ = function (id) { return document.getElementById(id); };
   var body = document.body;
@@ -236,7 +240,26 @@ body[data-view="page"] #resume { bottom: calc(80px + env(safe-area-inset-bottom)
         $('back').href = 'book.html?b=' + encodeURIComponent(slugify(book.title));
         $('back-label').textContent = 'Book';
       }
-      $('buy-top').href = KOFI; $('buy-panel').href = KOFI;
+      // Per-book "status" in content/books.json: "coming_soon" keeps these as plain notes (no link).
+      var soon = !book || /^coming[\s_-]*soon$/i.test(String(book.status || '').trim());
+      var ms = !!book && book.language === 'ms';
+      SOON = soon; LANG_MS = ms;
+      ['buy-top', 'buy-panel'].forEach(function (id) {
+        var old = $(id), n;
+        if (!soon && KOFI) {
+          n = document.createElement('a');
+          n.href = KOFI; n.target = '_blank'; n.rel = 'noopener noreferrer';
+          n.innerHTML = (id === 'buy-top' ? 'Buy on Ko-fi' : 'Buy the full book on Ko-fi') + '<span class="vh"> (opens in a new tab)</span>';
+        } else {
+          n = document.createElement('span');
+          n.setAttribute('role', 'note');
+          if (ms) n.lang = 'ms';
+          n.innerHTML = '<span aria-hidden="true">✦</span> ' + (ms ? 'Akan datang di Ko-fi' : 'Coming soon on Ko-fi');
+        }
+        n.className = old.className.replace(/\s*\bsoon\b/, '') + (n.tagName === 'SPAN' ? ' soon' : '');
+        n.id = id; n.hidden = old.hidden;
+        old.parentNode.replaceChild(n, old);
+      });
     });
   }).catch(function () {});
   if (isSample) { $('bar').classList.add('has-buy'); $('buy-panel').hidden = false; }
@@ -404,8 +427,16 @@ body[data-view="page"] #resume { bottom: calc(80px + env(safe-area-inset-bottom)
   // ---- End-of-book card
   function buildEnd() {
     if (isSample) {
-      endEl.innerHTML = '<h2>That’s the end of the free sample</h2><p>If it stayed with you, the full book is on Ko-fi.</p>' +
-        '<div class="row"><a class="btn gold" href="' + KOFI + '" target="_blank" rel="noopener noreferrer">Buy on Ko-fi<span class="vh"> (opens in a new tab)</span></a>' +
+      var soonBtn = '<span class="btn soon" role="note"' + (LANG_MS ? ' lang="ms"' : '') + '><span aria-hidden="true">✦</span> ' +
+        (LANG_MS ? 'Akan datang di Ko-fi' : 'Coming soon on Ko-fi') + '</span>';
+      var buyBtn = (!SOON && KOFI)
+        ? '<a class="btn gold" href="' + KOFI + '" target="_blank" rel="noopener noreferrer">Buy on Ko-fi<span class="vh"> (opens in a new tab)</span></a>'
+        : soonBtn;
+      endEl.innerHTML = '<h2>That’s the end of the free sample</h2><p>' +
+        ((!SOON && KOFI)
+          ? 'If it stayed with you, the full book is on Ko-fi.'
+          : (LANG_MS ? 'Jika ia melekat di hati, edisi istimewa akan datang di Ko-fi.' : 'If it stayed with you, the special edition is coming soon on Ko-fi.')) + '</p>' +
+        '<div class="row">' + buyBtn +
         '<a class="btn" href="index.html#library">Back to the books</a></div>';
     } else {
       endEl.innerHTML = '<h2>Thank you for reading</h2><p>You don’t have to leave your name. Just leave the words, if you like.</p>' +

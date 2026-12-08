@@ -37,6 +37,15 @@ content:
         type: boolean
         default: true
         description: Turn off to hide a book without deleting it. The first three books shown also appear in the big cover display at the top of the home page.
+      - name: status
+        label: Ko-fi status
+        type: select
+        default: coming_soon
+        options:
+          values:
+            - { value: coming_soon, label: Coming soon on Ko-fi }
+            - { value: available, label: On sale on Ko-fi }
+        description: 'Coming soon: the Buy button becomes a non-clickable "Coming soon on Ko-fi" note and the price shows as "Launch price". When your Ko-fi listing is live, paste its link under Ko-fi link and switch this to On sale on Ko-fi.'
       - name: pen_name
         label: Pen name
         type: select
@@ -98,7 +107,7 @@ content:
       - name: price
         label: Price
         type: string
-        description: 'Shown on the Buy button, e.g. RM 9.90. Leave empty to hide. Keep it the same as on Ko-fi.'
+        description: 'Shown on the Buy button when the book is on sale, e.g. USD 2.99. While the book is Coming soon it shows as "Launch price: USD 2.99". Leave empty to hide. Keep it the same as on Ko-fi.'
 
   - name: site
     label: Site settings & text

@@ -514,3 +514,14 @@ body[data-page="book"] main { min-height: 100vh; }
   .sticky-cta .btn-gold .btn-price { flex-basis: 100%; }
   .sticky-cta .btn-gold .btn-price::before { content: none; }
 }
+
+/* "Coming soon on Ko-fi": looks like a button but is a quiet note (not a link, no hover, no shimmer) */
+.btn-soon { border: 1px dashed rgba(226,197,143,.42); color: rgba(232,214,176,.88); background: rgba(226,197,143,.03);
+  cursor: default; gap: 9px; letter-spacing: .14em; }
+.btn-soon .soon-star { color: var(--gold); font-size: 11px; opacity: .8; }
+.btn-soon::after { display: none; }
+/* Phones, fixed bottom bar: the "coming soon" note on one line (label is short enough without the star) */
+@media (max-width: 799px) {
+  .sticky-cta .btn-soon { letter-spacing: .06em; gap: 0; padding-left: 6px; padding-right: 6px; white-space: nowrap; font-size: 11px; }
+  .sticky-cta .btn-soon .soon-star { display: none; }
+}

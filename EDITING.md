@@ -34,6 +34,16 @@ Each save is kept in GitHub's history, so a mistake can always be undone.
 4. Upload only the **sample** under **Free sample PDF** (the first chapter or two, ending with a Ko-fi page; file name ending in `-sample.pdf`) and paste the book's Ko-fi link. **Never upload a full book PDF**: anything in this repository is public.
 5. Save.
 
+**When your Ko-fi listing is live** (switch a book from "Coming soon" to on sale)
+1. Books → open the book.
+2. Paste the listing's link under **Ko-fi link**.
+3. Set **Ko-fi status** to **On sale on Ko-fi**.
+4. Check **Price** matches the price on Ko-fi → Save.
+
+While **Ko-fi status** is **Coming soon on Ko-fi**, the book's Buy button is a non-clickable note saying "Coming soon on Ko-fi" ("Akan datang di Ko-fi" for the Malay book), and the price shows as "Launch price: USD …". The reader does the same.
+- The hero's "Special editions coming soon to Ko-fi" note turns back into the **Visit the Ko-fi shop** button once **every** book shown is on sale.
+- The last page inside each sample PDF is a fixed page, not controlled by this setting. When the listings are live, that page needs a new version with the Ko-fi link.
+
 **Change a price or a Ko-fi link**: Books → open the book → edit **Price** or **Ko-fi link** → Save. Keep the price the same as on Ko-fi. Leave Price empty to hide it.
 
 **Hide a book for a while**: open it and switch off **Show on the website**.

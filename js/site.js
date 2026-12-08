@@ -5,11 +5,13 @@
   'use strict';
 
   var LABELS = {
-    en: { by: 'by', sample: 'Read free sample', buy: 'Buy on Ko-fi', sampleTag: 'Free sample',
-          step1: 'Read the free sample', step2: 'Buy the full book on Ko-fi',
+    en: { by: 'by', sample: 'Read free sample', buy: 'Buy on Ko-fi', soon: 'Coming soon on Ko-fi',
+          launch: 'Launch price', sampleTag: 'Free sample',
+          step1: 'Read the free sample', step2: 'Buy the full book on Ko-fi', soon2: 'Special edition coming soon to Ko-fi',
           copy: 'Copy excerpt', newTab: 'opens in a new tab' },
-    ms: { by: 'oleh', sample: 'Baca sampel percuma', buy: 'Beli di Ko-fi', sampleTag: 'Sampel percuma',
-          step1: 'Baca sampel percuma', step2: 'Beli buku penuh di Ko-fi',
+    ms: { by: 'oleh', sample: 'Baca sampel percuma', buy: 'Beli di Ko-fi', soon: 'Akan datang di Ko-fi',
+          launch: 'Harga pelancaran', sampleTag: 'Sampel percuma',
+          step1: 'Baca sampel percuma', step2: 'Beli buku penuh di Ko-fi', soon2: 'Edisi istimewa akan datang di Ko-fi',
           copy: 'Salin petikan', newTab: 'dibuka dalam tab baru' }
   };
   var LANG_NAME = { ms: 'Bahasa Melayu', en: 'English' };
@@ -46,6 +48,14 @@
   }
   function pdfParam(p) { return str(p).replace(/^\/+/, ''); }
   function langOf(b) { return b.language === 'ms' ? 'ms' : 'en'; }
+  // Per-book "status" in content/books.json: "coming_soon" shows a non-clickable
+  // "Coming soon on Ko-fi" button; anything else (e.g. "available") shows the Buy button.
+  function isSoon(b) { return /^coming[\s_-]*soon$/i.test(str(b.status)); }
+  function priceText(b, l) {
+    var p = str(b.price);
+    if (!p) return '';
+    return isSoon(b) ? LABELS[l].launch + ': ' + p : p;
+  }
   function paras(text) { return str(text).split(/\n\s*\n/).map(str).filter(Boolean); }
 
   function getJSON(path) {
@@ -95,13 +105,19 @@
     var box = el('div', { class: 'actions', lang: langOf(b) });
     var sample = safeUrl(b.sample_pdf);
     {
+      var soon = isSoon(b);
       if (sample) box.appendChild(el('p', { class: 'flow' }, [
         el('span', { class: 'step', text: '1' }), ' ' + L.step1 + ' ',
         el('span', { class: 'arrow', 'aria-hidden': 'true', text: '→' }), ' ',
-        el('span', { class: 'step', text: '2' }), ' ' + L.step2
+        el('span', { class: 'step', text: '2' }), ' ' + (soon ? L.soon2 : L.step2)
       ]));
       if (sample) box.appendChild(el('a', { class: 'btn btn-primary', href: 'reader.html?file=' + encodeURIComponent(pdfParam(sample)), text: L.sample }));
-      if (b.kofi) box.appendChild(el('a', { class: 'btn btn-gold', href: b.kofi, target: '_blank', rel: 'noopener noreferrer' },
+      if (soon) {
+        // not a link: nothing to buy yet
+        box.appendChild(el('span', { class: 'btn btn-soon', role: 'note' }, [
+          el('span', { class: 'soon-star', 'aria-hidden': 'true', text: '✦' }),
+          el('span', { class: 'btn-label', text: L.soon })]));
+      } else if (b.kofi) box.appendChild(el('a', { class: 'btn btn-gold', href: b.kofi, target: '_blank', rel: 'noopener noreferrer' },
         [el('span', { class: 'btn-label', text: L.buy }),
           str(b.price) ? el('span', { class: 'btn-price', text: str(b.price) }) : '',
           el('span', { class: 'vh', text: ' (' + L.newTab + ')' })]));
@@ -125,7 +141,7 @@
         str(b.genre) ? el('p', { class: 'genre', text: str(b.genre) }) : null,
         str(b.blurb) ? el('p', { class: 'blurb', text: str(b.blurb) }) : null,
         str(b.quote) ? el('blockquote', { class: 'hook' }, [el('p', { text: '“' + str(b.quote) + '”' })]) : null,
-        str(b.price) ? el("p", { class: "price", text: str(b.price) }) : null
+        str(b.price) ? el('p', { class: 'price', text: priceText(b, l) }) : null
       ]),
       actions(b, true)
     ]);
@@ -177,8 +193,7 @@
     console.error(err);
     if (!box) return;
     box.textContent = '';
-    box.appendChild(el('p', { class: 'oops' }, ['The library could not load just now. Please refresh the page, or visit the ',
-      el('a', { href: 'https://ko-fi.com/langitmalamink/shop', target: '_blank', rel: 'noopener noreferrer', text: 'Ko-fi shop' }), '.']));
+    box.appendChild(el('p', { class: 'oops', text: 'The library could not load just now. Please refresh the page.' }));
   }
 
   // ---------- home page ----------
@@ -212,6 +227,18 @@
     }
     var shop = document.getElementById('shop-link');
     if (shop && safeUrl(site.kofi_shop_url)) shop.href = safeUrl(site.kofi_shop_url);
+    // The hero starts as a quiet "coming soon" note. Only when every book shown is on sale
+    // does it become the "Visit the Ko-fi shop" link.
+    if (shop && ordered.length && ordered.every(isSoon)) {
+      var note = el('span', { class: 'btn btn-soon', id: 'shop-link', role: 'note' }, [
+        el('span', { class: 'soon-star', 'aria-hidden': 'true', text: '✦' }),
+        el('span', { text: 'Special editions coming soon to Ko-fi' })]);
+      shop.parentNode.replaceChild(note, shop);
+    } else if (shop && shop.tagName !== 'A' && ordered.length) {
+      var link = el('a', { class: 'btn btn-gold', id: 'shop-link', href: safeUrl(site.kofi_shop_url) || 'https://ko-fi.com/langitmalamink/shop',
+        target: '_blank', rel: 'noopener noreferrer' }, ['Visit the Ko-fi shop', el('span', { class: 'vh', text: ' (opens in a new tab)' })]);
+      shop.parentNode.replaceChild(link, shop);
+    }
     ordered.forEach(function (b, i) { grid.appendChild(card(b, i)); });
     if (!ordered.length) grid.appendChild(el('p', { class: 'oops', text: 'New books are on the way.' }));
 
@@ -286,11 +313,15 @@
       str(b.genre) ? el('p', { class: 'genre', text: str(b.genre) }) : null,
       str(b.blurb) ? el('p', { class: 'blurb', text: str(b.blurb) }) : null,
       str(b.quote) ? el('blockquote', { class: 'hook' }, [el('p', { text: '“' + str(b.quote) + '”' })]) : null,
-      str(b.price) ? el('p', { class: 'price', text: (l === 'ms' ? 'Harga: ' : 'Price: ') + str(b.price) }) : null,
+      str(b.price) ? el('p', { class: 'price', text: isSoon(b) ? priceText(b, l) : (l === 'ms' ? 'Harga: ' : 'Price: ') + str(b.price) }) : null,
       actions(b, true),
-      el('p', { class: 'why', text: l === 'ms'
-        ? 'Sampel dibuka terus di sini, tanpa daftar akaun. Buku penuh dijual di Ko-fi.'
-        : 'The sample opens right here, no account needed. The full book is sold on Ko-fi.' })
+      el('p', { class: 'why', text: isSoon(b)
+        ? (l === 'ms'
+          ? 'Sampel dibuka terus di sini, tanpa daftar akaun. Edisi istimewa akan datang di Ko-fi.'
+          : 'The sample opens right here, no account needed. The special edition is coming soon on Ko-fi.')
+        : (l === 'ms'
+          ? 'Sampel dibuka terus di sini, tanpa daftar akaun. Buku penuh dijual di Ko-fi.'
+          : 'The sample opens right here, no account needed. The full book is sold on Ko-fi.') })
     ]));
     // phones: keep the main buttons in reach at the bottom of the screen
     var main_btns = main.querySelectorAll('.actions .btn');
@@ -343,5 +374,7 @@
     if (page === 'home') home(data);
     else if (page === 'book') bookPage(data);
     reveals();
-  }).catch(function (err) { fail(document.getElementById(page === 'book' ? 'detail' : 'books'), err); });
+  }).catch(function (err) {
+    fail(document.getElementById(page === 'book' ? 'detail' : 'books'), err);
+  });
 })();
