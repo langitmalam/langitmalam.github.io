@@ -75,6 +75,13 @@
   function priceNote() {
     return PRICE_NOTE ? el('p', { class: 'price-note', text: PRICE_NOTE }) : null;
   }
+  // Optional "edition" in content/books.json, e.g. "Special Edition": a small line under the title.
+  function editionLine(b) {
+    var e = str(b.edition);
+    if (!e) return null;
+    return el('p', { class: 'edition', lang: 'en' }, [
+      el('span', { class: 'edition-star', 'aria-hidden': 'true', text: '✦' }), ' ' + e]);
+  }
   function paras(text) { return str(text).split(/\n\s*\n/).map(str).filter(Boolean); }
 
   function getJSON(path) {
@@ -156,6 +163,7 @@
       el('div', { class: 'info', lang: l }, [
         tags(b),
         el('h3', { id: 't-' + b.slug }, [el('a', { href: bookHref(b), text: str(b.title) })]),
+        editionLine(b),
         el('p', { class: 'byline', text: L.by + ' ' + str(b.pen_name) }),
         str(b.genre) ? el('p', { class: 'genre', text: str(b.genre) }) : null,
         str(b.blurb) ? el('p', { class: 'blurb', text: str(b.blurb) }) : null,
@@ -331,6 +339,7 @@
     main.appendChild(el('div', { class: 'info', lang: l }, [
       tags(b),
       el('h1', { text: str(b.title) }),
+      editionLine(b),
       el('p', { class: 'byline', text: L.by + ' ' + str(b.pen_name) }),
       str(b.genre) ? el('p', { class: 'genre', text: str(b.genre) }) : null,
       str(b.blurb) ? el('p', { class: 'blurb', text: str(b.blurb) }) : null,

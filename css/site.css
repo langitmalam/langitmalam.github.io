@@ -528,3 +528,9 @@ body[data-page="book"] main { min-height: 100vh; }
 
 /* Small note under the USD / RM price: "Paid in USD via Ko-fi; RM is approximate." */
 .price-note { font: 12px/1.5 var(--sans); letter-spacing: .02em; color: var(--muted); margin-top: 4px; }
+
+/* Optional edition line under a book title (content/books.json "edition"), e.g. "✦ Special Edition" */
+.edition { font-family: Georgia, "Times New Roman", serif; font-size: 12.5px; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--gold); margin: 10px 0 0; padding-left: .26em; }
+.edition .edition-star { font-size: 11px; letter-spacing: 0; opacity: .9; }
+.edition + .byline { margin-top: 6px; }

@@ -32,6 +32,10 @@ content:
         label: Title
         type: string
         required: true
+      - name: edition
+        label: Edition line (optional)
+        type: string
+        description: 'Small line under the title, shown as "✦ Special Edition". Leave empty for no line.'
       - name: show
         label: Show on the website
         type: boolean
