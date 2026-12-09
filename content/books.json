@@ -2,7 +2,7 @@
   {
     "title": "Letters I Never Sent",
     "show": true,
-    "status": "coming_soon",
+    "status": "available",
     "pen_name": "Sky하늘",
     "language": "en",
     "badge": "Recommended",
@@ -11,8 +11,9 @@
     "quote": "Some were for lovers, some for friends, some for versions of ourselves we never got to say goodbye to.",
     "cover": "/img/covers/letters-i-never-sent.jpg",
     "sample_pdf": "/letters-i-never-sent-sample.pdf",
-    "kofi_link": "https://ko-fi.com/langitmalamink/shop",
-    "price": "USD 2.99"
+    "kofi_link": "https://ko-fi.com/s/e187df8207",
+    "price": "USD 2.99",
+    "price_myr": 12
   },
   {
     "title": "Yang Pernah Kita Panggil Cinta",
@@ -27,7 +28,8 @@
     "cover": "/img/covers/yang-pernah-kita-panggil-cinta.jpg",
     "sample_pdf": "/yang-pernah-kita-panggil-cinta-sample.pdf",
     "kofi_link": "https://ko-fi.com/langitmalamink/shop",
-    "price": "USD 2.99"
+    "price": "USD 2.99",
+    "price_myr": 12
   },
   {
     "title": "Seven Days Before I Forget You",
@@ -42,6 +44,7 @@
     "cover": "/img/covers/seven-days-before-i-forget-you.jpg",
     "sample_pdf": "/seven-days-before-i-forget-you-sample.pdf",
     "kofi_link": "https://ko-fi.com/langitmalamink/shop",
-    "price": "USD 3.99"
+    "price": "USD 3.99",
+    "price_myr": 17
   }
 ]

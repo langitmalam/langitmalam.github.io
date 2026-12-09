@@ -44,6 +44,8 @@ While **Ko-fi status** is **Coming soon on Ko-fi**, the book's Buy button is a n
 - The hero's "Special editions coming soon to Ko-fi" note turns back into the **Visit the Ko-fi shop** button once **every** book shown is on sale.
 - The last page inside each sample PDF is a fixed page, not controlled by this setting. When the listings are live, that page needs a new version with the Ko-fi link.
 
+**Change the ringgit price**: Books → open the book → edit **Price in ringgit (approx.)** → Save. Use a whole number, e.g. 12. The site shows it as "$2.99 · ≈ RM12". The small note under prices ("Paid in USD via Ko-fi; RM is approximate.") is under Site settings & text → **Note under prices**.
+
 **Change a price or a Ko-fi link**: Books → open the book → edit **Price** or **Ko-fi link** → Save. Keep the price the same as on Ko-fi. Leave Price empty to hide it.
 
 **Hide a book for a while**: open it and switch off **Show on the website**.

@@ -51,10 +51,29 @@
   // Per-book "status" in content/books.json: "coming_soon" shows a non-clickable
   // "Coming soon on Ko-fi" button; anything else (e.g. "available") shows the Buy button.
   function isSoon(b) { return /^coming[\s_-]*soon$/i.test(str(b.status)); }
-  function priceText(b, l) {
+  // Prices: USD from "price" (e.g. "USD 2.99") shown as "$2.99", plus the editable
+  // "price_myr" field shown as "≈ RM12": "$2.99 · ≈ RM12".
+  function usdText(b) {
     var p = str(b.price);
     if (!p) return '';
+    var m = p.match(/^(?:USD|US\$|\$)\s*([\d.,]+)$/i);
+    return m ? '$' + m[1] : p;
+  }
+  function myrText(b) {
+    var m = str(b.price_myr).replace(/^RM\s*/i, '');
+    return m ? '≈ RM' + m : '';
+  }
+  function priceBoth(b) {
+    return [usdText(b), myrText(b)].filter(Boolean).join(' · ');
+  }
+  function priceText(b, l) {
+    var p = priceBoth(b);
+    if (!p) return '';
     return isSoon(b) ? LABELS[l].launch + ': ' + p : p;
+  }
+  var PRICE_NOTE = '';   // from content/site.json "price_note"
+  function priceNote() {
+    return PRICE_NOTE ? el('p', { class: 'price-note', text: PRICE_NOTE }) : null;
   }
   function paras(text) { return str(text).split(/\n\s*\n/).map(str).filter(Boolean); }
 
@@ -119,7 +138,7 @@
           el('span', { class: 'btn-label', text: L.soon })]));
       } else if (b.kofi) box.appendChild(el('a', { class: 'btn btn-gold', href: b.kofi, target: '_blank', rel: 'noopener noreferrer' },
         [el('span', { class: 'btn-label', text: L.buy }),
-          str(b.price) ? el('span', { class: 'btn-price', text: str(b.price) }) : '',
+          priceBoth(b) ? el('span', { class: 'btn-price', text: priceBoth(b) }) : '',
           el('span', { class: 'vh', text: ' (' + L.newTab + ')' })]));
     }
     if (withCopy && str(b.quote)) {
@@ -141,7 +160,8 @@
         str(b.genre) ? el('p', { class: 'genre', text: str(b.genre) }) : null,
         str(b.blurb) ? el('p', { class: 'blurb', text: str(b.blurb) }) : null,
         str(b.quote) ? el('blockquote', { class: 'hook' }, [el('p', { text: '“' + str(b.quote) + '”' })]) : null,
-        str(b.price) ? el('p', { class: 'price', text: priceText(b, l) }) : null
+        priceBoth(b) ? el('p', { class: 'price', text: priceText(b, l) }) : null,
+        priceBoth(b) ? priceNote() : null
       ]),
       actions(b, true)
     ]);
@@ -199,6 +219,7 @@
   // ---------- home page ----------
   function home(data) {
     var site = data.site, books = data.books;
+    PRICE_NOTE = str(site.price_note);
     renderShared(site); renderNotices(site);
     setText('intro', site.intro);
     setText('library-intro', site.library_intro);
@@ -292,6 +313,7 @@
   // ---------- book page ----------
   function bookPage(data) {
     var site = data.site, books = data.books;
+    PRICE_NOTE = str(site.price_note);
     renderShared(site); renderNotices(site);
     var want = new URLSearchParams(location.search).get('b') || '';
     var b = books.filter(function (x) { return x.slug === want; })[0];
@@ -313,7 +335,8 @@
       str(b.genre) ? el('p', { class: 'genre', text: str(b.genre) }) : null,
       str(b.blurb) ? el('p', { class: 'blurb', text: str(b.blurb) }) : null,
       str(b.quote) ? el('blockquote', { class: 'hook' }, [el('p', { text: '“' + str(b.quote) + '”' })]) : null,
-      str(b.price) ? el('p', { class: 'price', text: isSoon(b) ? priceText(b, l) : (l === 'ms' ? 'Harga: ' : 'Price: ') + str(b.price) }) : null,
+      priceBoth(b) ? el('p', { class: 'price', text: priceText(b, l) }) : null,
+      priceBoth(b) ? priceNote() : null,
       actions(b, true),
       el('p', { class: 'why', text: isSoon(b)
         ? (l === 'ms'

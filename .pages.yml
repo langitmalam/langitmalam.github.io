@@ -107,7 +107,11 @@ content:
       - name: price
         label: Price
         type: string
-        description: 'Shown on the Buy button when the book is on sale, e.g. USD 2.99. While the book is Coming soon it shows as "Launch price: USD 2.99". Leave empty to hide. Keep it the same as on Ko-fi.'
+        description: 'US dollar price, e.g. USD 2.99. Shown as "$2.99". While the book is Coming soon it shows as "Launch price: …". Leave empty to hide. Keep it the same as on Ko-fi.'
+      - name: price_myr
+        label: Price in ringgit (approx.)
+        type: number
+        description: 'Whole ringgit only, e.g. 12. Shown after the dollar price: "$2.99 · ≈ RM12". Leave empty to show dollars only. Update it when the exchange rate moves.'
 
   - name: site
     label: Site settings & text
@@ -152,6 +156,10 @@ content:
       - name: library_intro
         label: Library intro
         type: text
+      - name: price_note
+        label: Note under prices
+        type: string
+        description: 'Small note shown under each price, e.g. "Paid in USD via Ko-fi; RM is approximate." Leave empty to hide.'
       - name: kofi_shop_url
         label: Ko-fi shop link
         type: string

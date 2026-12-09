@@ -525,3 +525,6 @@ body[data-page="book"] main { min-height: 100vh; }
   .sticky-cta .btn-soon { letter-spacing: .06em; gap: 0; padding-left: 6px; padding-right: 6px; white-space: nowrap; font-size: 11px; }
   .sticky-cta .btn-soon .soon-star { display: none; }
 }
+
+/* Small note under the USD / RM price: "Paid in USD via Ko-fi; RM is approximate." */
+.price-note { font: 12px/1.5 var(--sans); letter-spacing: .02em; color: var(--muted); margin-top: 4px; }
